@@ -55,9 +55,19 @@ footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--dim);font
 .sj .bar{display:block!important;position:absolute;inset:auto 0 0;height:3px}
 .bar i{display:block;height:100%;background:#b03838;transform-origin:left;transform:scaleX(0)}
 @media(max-aspect-ratio:1/1){.sj img{object-fit:contain}}
+.links .btn{margin-right:.75rem;text-decoration:none}
+.links .btn[hidden]{display:none}
 </style>
 </head>
 <body>
+<script>
+/* PASTE YOUR LINKS between the quotes. An empty link stays hidden. */
+const LINKS = {
+  steam: "",
+  discord: ""
+};
+</script>
+
 <header><a href="#">Rel Studios</a><nav><a href="#games">Games</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
 <main>
 <section class="hero">
@@ -67,7 +77,7 @@ footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--dim);font
 </section>
 <section class="game" id="games">
   <div class="cover"><img src="gamecap.png" width="920" height="430" alt="Pizzeria Simulator title art"></div>
-  <div><h2>Pizzeria Simulator</h2><p>Take charge of your own pizzeria.</p></div>
+  <div><h2>Pizzeria Simulator</h2><p>Take charge of your own pizzeria.</p><p class="links"><a class="btn" data-link="steam" target="_blank" rel="noopener" hidden>Steam page</a> <a class="btn" data-link="discord" target="_blank" rel="noopener" hidden>Join our Discord</a></p></div>
 </section>
 <section id="tour" aria-label="Pizzeria Simulator screenshots">
   <div class="stage">
@@ -89,6 +99,7 @@ footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--dim);font
 <section class="about" id="contact">
   <h3>Contact</h3>
   <p><a href="mailto:contact@relstudios.net">contact@relstudios.net</a></p>
+  <p class="links"><a class="btn" data-link="steam" target="_blank" rel="noopener" hidden>Steam page</a> <a class="btn" data-link="discord" target="_blank" rel="noopener" hidden>Join our Discord</a></p>
 </section>
 </main>
 <footer>© 2026 Rel Studios</footer>
@@ -103,6 +114,12 @@ const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
 const n=Math.min(f.length-1,Math.floor(p*f.length));
 f.forEach((x,i)=>x.classList.toggle('on',i===n));bar.style.transform=`scaleX(${p})`};
 addEventListener('scroll',run,{passive:true});addEventListener('resize',run);run()})();
+</script>
+<script>
+document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.link].trim();if(u){a.href=u;a.hidden=false}});
+</script>
+<script>
+document.querySelectorAll('img').forEach(i=>{const retry=()=>{if(!i.dataset.r){i.dataset.r=1;i.src=i.getAttribute('src')+'?r=1'}};i.addEventListener('error',retry);if(i.complete&&!i.naturalWidth)retry()});
 </script>
 </body>
 </html>

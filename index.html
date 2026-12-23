@@ -64,7 +64,7 @@ footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--dim);font
 /* PASTE YOUR LINKS between the quotes. An empty link stays hidden. */
 const LINKS = {
   steam: "",
-  discord: "https://discord.gg/WAnXPuyfr8"
+  discord: ""
 };
 </script>
 
@@ -120,6 +120,15 @@ document.querySelectorAll('[data-link]').forEach(a=>{const u=LINKS[a.dataset.lin
 </script>
 <script>
 document.querySelectorAll('img').forEach(i=>{const retry=()=>{if(!i.dataset.r){i.dataset.r=1;i.src=i.getAttribute('src')+'?r=1'}};i.addEventListener('error',retry);if(i.complete&&!i.naturalWidth)retry()});
+</script>
+<script>
+/* Scroll to sections without changing the address bar */
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  const t=document.getElementById(a.getAttribute('href').slice(1));
+  t?t.scrollIntoView():scrollTo(0,0);
+}));
+if(location.hash)history.replaceState(null,'',location.pathname);
 </script>
 </body>
 </html>

@@ -39,6 +39,22 @@ h2{font-size:2rem}
 h3{font-size:1.5rem}
 footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--dim);font-size:.9rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#tour{padding:0;background:#000}
+#tour figure{position:relative}
+#tour img{display:block;width:100%;height:auto}
+#tour figcaption{padding:1rem 1.5rem 2rem}
+#tour figcaption p{color:var(--dim)}
+#tour .bar{display:none}
+#tour.sj{height:640vh}
+.sj .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.sj figure{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.sj figure.on{opacity:1}
+.sj img{height:100%;object-fit:cover}
+.sj figcaption{position:absolute;inset:auto 0 0;padding:6rem 6vw 3rem!important;background:linear-gradient(transparent,#000d)}
+.sj .bar{display:block!important;position:absolute;inset:auto 0 0;height:3px}
+.bar i{display:block;height:100%;background:#b03838;transform-origin:left;transform:scaleX(0)}
+@media(max-aspect-ratio:1/1){.sj img{object-fit:contain}}
 </style>
 </head>
 <body>
@@ -53,6 +69,19 @@ footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--dim);font
   <div class="cover"><img src="gamecap.png" width="920" height="430" alt="Pizzeria Simulator title art"></div>
   <div><h2>Pizzeria Simulator</h2><p>Take charge of your own pizzeria.</p></div>
 </section>
+<section id="tour" aria-label="Pizzeria Simulator screenshots">
+  <div class="stage">
+    <figure><img src="storefront.webp" width="1600" height="900" loading="lazy" alt="Luigi’s Pasta & Pizza"><figcaption><h3>Luigi’s Pasta & Pizza</h3><p>The pizzeria, seen from the parking lot.</p></figcaption></figure>
+    <figure><img src="counter.webp" width="1600" height="900" loading="lazy" alt="Front counter"><figcaption><h3>Front counter</h3><p>Step inside to the register.</p></figcaption></figure>
+    <figure><img src="dining.webp" width="1600" height="900" loading="lazy" alt="Dining room"><figcaption><h3>Dining room</h3><p>Booths and tables for your guests.</p></figcaption></figure>
+    <figure><img src="register.webp" width="1600" height="900" loading="lazy" alt="Take the order"><figcaption><h3>Take the order</h3><p>Ring it up on the point of sale.</p></figcaption></figure>
+    <figure><img src="kitchen.webp" width="1600" height="900" loading="lazy" alt="The kitchen"><figcaption><h3>The kitchen</h3><p>Prep tables, order screens and the oven.</p></figcaption></figure>
+    <figure><img src="pizzas.webp" width="1600" height="900" loading="lazy" alt="Make the pizza"><figcaption><h3>Make the pizza</h3><p>Pepperoni, whole or sliced.</p></figcaption></figure>
+    <figure><img src="boxing.webp" width="1600" height="900" loading="lazy" alt="Box it up"><figcaption><h3>Box it up</h3><p>Label the box for the order going out.</p></figcaption></figure>
+    <figure><img src="serving.webp" width="1600" height="900" loading="lazy" alt="Serve it"><figcaption><h3>Serve it</h3><p>Track active orders on the kitchen screens.</p></figcaption></figure>
+    <div class="bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
 <section class="about" id="about">
   <h3>About the studio</h3>
   <p>Rel Studios is an independent game studio. Our current game is Pizzeria Simulator.</p>
@@ -63,5 +92,17 @@ footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--dim);font
 </section>
 </main>
 <footer>© 2026 Rel Studios</footer>
+<script>
+(()=>{const t=document.getElementById('tour');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+t.classList.add('sj');
+const f=[...t.querySelectorAll('figure')],bar=t.querySelector('.bar i');
+f.forEach(x=>x.querySelector('img').loading='eager');
+const run=()=>{const r=t.getBoundingClientRect();
+const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+const n=Math.min(f.length-1,Math.floor(p*f.length));
+f.forEach((x,i)=>x.classList.toggle('on',i===n));bar.style.transform=`scaleX(${p})`};
+addEventListener('scroll',run,{passive:true});addEventListener('resize',run);run()})();
+</script>
 </body>
 </html>

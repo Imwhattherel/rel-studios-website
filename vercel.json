@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/steam", "destination": "https://store.steampowered.com/app/4012530/Pizzeria_Simulator/", "permanent": false },
+    { "source": "/discord", "destination": "https://discord.gg/NUTAfQXHKM", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] }
+  ]
+}
